@@ -1,0 +1,42 @@
+# Build files
+build/
+cmake-build-*/
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Julia
+Manifest.toml
+.julia/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Dependencies
+node_modules/
+
+# Generated
+*.wasm
+*.wasm.js
+*.wasm.mem

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bleah - LaMET Relativistic Bound-State Solver</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/three.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚛️ Bleah: Relativistic Many-Body Bound-State Solver</h1>
+            <p>LaMET Framework Interactive Wavefunction Visualizer</p>
+        </header>
+
+        <main>
+            <div class="layout">
+                <!-- Control Panel -->
+                <aside class="control-panel">
+                    <section class="presets">
+                        <h2>Particle Presets</h2>
+                        <button id="btn-proton" class="preset-btn">Proton (uud)</button>
+                        <button id="btn-neutron" class="preset-btn">Neutron (udd)</button>
+                        <button id="btn-pion" class="preset-btn">Pion (ud̄)</button>
+                        <button id="btn-kaon" class="preset-btn">Kaon (us̄)</button>
+                    </section>
+
+                    <section class="parameters">
+                        <h2>Solver Parameters</h2>
+                        
+                        <div class="param-group">
+                            <h3>Quark Masses (GeV)</h3>
+                            <label>Constituent u mass:
+                                <input type="number" id="const-u-mass" value="0.363" step="0.01">
+                            </label>
+                            <label>Constituent d mass:
+                                <input type="number" id="const-d-mass" value="0.363" step="0.01">
+                            </label>
+                            <label>Constituent s mass:
+                                <input type="number" id="const-s-mass" value="0.563" step="0.01">
+                            </label>
+                        </div>
+
+                        <div class="param-group">
+                            <h3>Dirac/Spin Structure</h3>
+                            <label>Spinor type:
+                                <select id="spinor-type">
+                                    <option>Positive Helicity Up</option>
+                                    <option>Positive Helicity Down</option>
+                                    <option>Negative Helicity Up</option>
+                                    <option>Negative Helicity Down</option>
+                                </select>
+                            </label>
+                        </div>
+
+                        <div class="param-group">
+                            <h3>QCD Coupling</h3>
+                            <label>Strong coupling (αₛ):
+                                <input type="number" id="alpha-s" value="0.118" step="0.001">
+                            </label>
+                            <label>Renormalization scale (GeV):
+                                <input type="number" id="mu-R" value="2.0" step="0.1">
+                            </label>
+                        </div>
+
+                        <div class="param-group">
+                            <h3>Momentum & Wilson Line</h3>
+                            <label>External hadron momentum (GeV):
+                                <input type="number" id="ext-momentum" value="0.0" step="0.5">
+                            </label>
+                            <label>Wilson line displacement (fm):
+                                <input type="number" id="wilson-disp" value="0.0" step="0.1">
+                            </label>
+                        </div>
+
+                        <div class="param-group">
+                            <h3>Grid Settings</h3>
+                            <label>Grid points:
+                                <input type="number" id="grid-points" value="100" min="50" max="500" step="10">
+                            </label>
+                            <label>Grid max (fm):
+                                <input type="number" id="grid-max" value="10.0" step="1.0">
+                            </label>
+                        </div>
+
+                        <button id="btn-solve" class="solve-btn">Solve</button>
+                    </section>
+                </aside>
+
+                <!-- Visualization Area -->
+                <section class="visualization-area">
+                    <div id="canvas-container"></div>
+                    <div id="status" class="status-panel">
+                        <p>Ready to solve</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <p>Bleah v0.1.0 | LaMET Framework | <a href="https://github.com/Shibainu432/Bleah">GitHub</a></p>
+        </footer>
+    </div>
+
+    <script src="js/parameters.js"></script>
+    <script src="js/solver_client.js"></script>
+    <script src="js/visualization.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

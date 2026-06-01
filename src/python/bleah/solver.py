@@ -6,33 +6,20 @@ class Parameters:
     """Configuration parameters for bound state solver."""
     
     def __init__(self):
-        # Quark masses (GeV)
         self.constituent_u_mass = 0.363
         self.constituent_d_mass = 0.363
         self.constituent_s_mass = 0.563
-        
-        # Current quark masses
         self.current_u_mass = 0.0022
         self.current_d_mass = 0.0047
         self.current_s_mass = 0.095
-        
-        # Diquark masses
         self.ud_diquark_mass = 0.65
         self.ss_diquark_mass = 1.2
-        
-        # Coupling and scales
         self.alpha_s = 0.118
         self.mu_R = 2.0
         self.mu_IR = 0.2
-        
-        # External momentum
         self.external_momentum = 0.0
         self.momentum_direction = 2
-        
-        # Wilson line
         self.wilson_displacement = 0.0
-        
-        # Grid
         self.grid_points = 100
         self.grid_max = 10.0
     
@@ -42,15 +29,11 @@ class Parameters:
     @staticmethod
     def proton():
         params = Parameters()
-        params.constituent_u_mass = 0.363
-        params.constituent_d_mass = 0.363
         return params
     
     @staticmethod
     def neutron():
         params = Parameters()
-        params.constituent_u_mass = 0.363
-        params.constituent_d_mass = 0.363
         return params
     
     @staticmethod
@@ -71,7 +54,6 @@ class BoundState:
     
     def solve_baryon(self, flavors: List[int], spins: List[int]) -> np.ndarray:
         """Solve 3-quark baryon state."""
-        # Placeholder implementation
         n_components = 4
         psi = np.zeros(n_components, dtype=complex)
         psi[0] = 1.0

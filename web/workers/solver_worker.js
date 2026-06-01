@@ -1,5 +1,3 @@
-// Web Worker for background solver computations
-
 self.addEventListener('message', (event) => {
     const { type, id, params } = event.data;
 
@@ -22,11 +20,9 @@ self.addEventListener('message', (event) => {
 });
 
 function solveBoundState(params) {
-    // Placeholder solver implementation
     const n_components = 4;
     const psi = new Array(n_components).fill(0).map(() => Math.random());
     
-    // Normalize
     const norm = Math.sqrt(psi.reduce((a, b) => a + b * b, 0));
     const normalized_psi = psi.map(x => x / norm);
 

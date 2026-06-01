@@ -17,13 +17,13 @@ end
 
 function Parameters()
     return Parameters(
-        0.363,  # constituent_u_mass
-        0.363,  # constituent_d_mass
-        0.563,  # constituent_s_mass
-        0.118,  # alpha_s
-        2.0,    # mu_R
-        100,    # grid_points
-        10.0    # grid_max
+        0.363,
+        0.363,
+        0.563,
+        0.118,
+        2.0,
+        100,
+        10.0
     )
 end
 
@@ -35,8 +35,7 @@ function solve_bound_state(params::Parameters)::Vector{ComplexF64}
 end
 
 function compute_binding_energy(psi::Vector, masses::Vector)::Float64
-    # Placeholder
     return 0.0
 end
 
-end  # module BoundState
+end

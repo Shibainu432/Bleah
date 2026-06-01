@@ -18,7 +18,6 @@ class WavefunctionAnalyzer:
     @staticmethod
     def form_factors(psi: np.ndarray, q_squared: np.ndarray) -> np.ndarray:
         """Compute elastic form factors."""
-        # Dipole form factor approximation
         Lambda_QCD = 0.2
         FF = 1.0 / (1.0 + q_squared / (0.71 * Lambda_QCD**2))**2
         return FF
@@ -30,7 +29,6 @@ class WavefunctionAnalyzer:
         y = np.linspace(-5, 5, ny)
         z = np.linspace(-5, 5, nz)
         
-        # Construct 3D grid and evaluate wavefunction
         data = {
             "x": x.tolist(),
             "y": y.tolist(),

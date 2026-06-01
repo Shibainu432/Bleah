@@ -1,5 +1,3 @@
-// Solver client for communicating with backend
-
 class SolverClient {
     constructor() {
         this.worker = new Worker('workers/solver_worker.js');

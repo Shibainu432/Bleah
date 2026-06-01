@@ -16,14 +16,13 @@
 
         <main>
             <div class="layout">
-                <!-- Control Panel -->
                 <aside class="control-panel">
                     <section class="presets">
                         <h2>Particle Presets</h2>
                         <button id="btn-proton" class="preset-btn">Proton (uud)</button>
                         <button id="btn-neutron" class="preset-btn">Neutron (udd)</button>
-                        <button id="btn-pion" class="preset-btn">Pion (ud̄)</button>
-                        <button id="btn-kaon" class="preset-btn">Kaon (us̄)</button>
+                        <button id="btn-pion" class="preset-btn">Pion (ud)</button>
+                        <button id="btn-kaon" class="preset-btn">Kaon (us)</button>
                     </section>
 
                     <section class="parameters">
@@ -43,20 +42,8 @@
                         </div>
 
                         <div class="param-group">
-                            <h3>Dirac/Spin Structure</h3>
-                            <label>Spinor type:
-                                <select id="spinor-type">
-                                    <option>Positive Helicity Up</option>
-                                    <option>Positive Helicity Down</option>
-                                    <option>Negative Helicity Up</option>
-                                    <option>Negative Helicity Down</option>
-                                </select>
-                            </label>
-                        </div>
-
-                        <div class="param-group">
                             <h3>QCD Coupling</h3>
-                            <label>Strong coupling (αₛ):
+                            <label>Strong coupling (alpha_s):
                                 <input type="number" id="alpha-s" value="0.118" step="0.001">
                             </label>
                             <label>Renormalization scale (GeV):
@@ -74,21 +61,10 @@
                             </label>
                         </div>
 
-                        <div class="param-group">
-                            <h3>Grid Settings</h3>
-                            <label>Grid points:
-                                <input type="number" id="grid-points" value="100" min="50" max="500" step="10">
-                            </label>
-                            <label>Grid max (fm):
-                                <input type="number" id="grid-max" value="10.0" step="1.0">
-                            </label>
-                        </div>
-
                         <button id="btn-solve" class="solve-btn">Solve</button>
                     </section>
                 </aside>
 
-                <!-- Visualization Area -->
                 <section class="visualization-area">
                     <div id="canvas-container"></div>
                     <div id="status" class="status-panel">

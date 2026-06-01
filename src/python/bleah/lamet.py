@@ -7,18 +7,11 @@ class LametFramework:
     """Large-Momentum Effective Theory framework."""
     
     def __init__(self, mu_R: float = 2.0, alpha_s: float = 0.118):
-        """Initialize LaMET framework.
-        
-        Args:
-            mu_R: Renormalization scale in GeV
-            alpha_s: Strong coupling constant
-        """
         self.mu_R = mu_R
         self.alpha_s = alpha_s
     
     def wilson_line(self, displacement: float, direction: int = 2) -> np.ndarray:
         """Construct Wilson line operator."""
-        # Placeholder
         return np.eye(3, dtype=complex)
     
     def renormalization_group_evolution(self, Q_in: float, Q_out: float) -> np.ndarray:
@@ -29,5 +22,4 @@ class LametFramework:
     
     def matching_condition(self, quasi_pdf: np.ndarray) -> np.ndarray:
         """Apply matching condition to quasi-PDF."""
-        # Placeholder for matching
         return quasi_pdf

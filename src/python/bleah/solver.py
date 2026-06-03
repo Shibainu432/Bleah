@@ -95,7 +95,7 @@ class Wavefunction:
             "particle": self.particle_name,
             "norm": float(self.norm()),
             "components": [
-                {"real": float(c.real()), "imag": float(c.imag())}
+                {"real": float(c.real), "imag": float(c.imag)}
                 for c in self.psi
             ],
             "probability_density": [float(p) for p in self.probability_density()]

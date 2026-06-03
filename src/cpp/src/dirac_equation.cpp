@@ -1,6 +1,8 @@
 #include "dirac_equation.hpp"
 #include <Eigen/Eigenvalues>
 #include <cmath>
+#include <limits>
+#include <stdexcept>
 
 namespace bleah {
 
@@ -20,10 +22,24 @@ Spinor DiracEquation::solve(
     const std::function<double(const VectorXd&)>& scalar_potential) {
     
     MatrixXcd H = build_hamiltonian(mass, potential, scalar_potential);
-    Eigen::ComplexEigenSolver<MatrixXcd> solver(H);
+    Eigen::SelfAdjointEigenSolver<MatrixXcd> solver(H);
     
-    VectorXcd ground_state = solver.eigenvectors().col(0);
-    return Spinor(ground_state);
+    // Find the positive energy state closest to mass (the bound state)
+    int ground_state_idx = 0;
+    double min_diff = std::numeric_limits<double>::max();
+    for (int i = 0; i < solver.eigenvalues().size(); ++i) {
+        double val = solver.eigenvalues()[i];
+        if (val > 0) {
+            double diff = std::abs(val - mass);
+            if (diff < min_diff) {
+                min_diff = diff;
+                ground_state_idx = i;
+            }
+        }
+    }
+    
+    VectorXcd ground_state = solver.eigenvectors().col(ground_state_idx);
+    return Spinor(ground_state.head(4));
 }
 
 std::pair<std::vector<double>, std::vector<Spinor>> DiracEquation::solve_eigenvalues(
@@ -32,15 +48,20 @@ std::pair<std::vector<double>, std::vector<Spinor>> DiracEquation::solve_eigenva
     int num_eigenvalues) {
     
     MatrixXcd H = build_hamiltonian(mass, potential, [](const VectorXd&) { return 0.0; });
-    Eigen::ComplexEigenSolver<MatrixXcd> solver(H);
+    Eigen::SelfAdjointEigenSolver<MatrixXcd> solver(H);
     
     std::vector<double> eigenvalues;
     std::vector<Spinor> eigenfunctions;
     
-    int n = std::min(num_eigenvalues, (int)solver.eigenvalues().size());
-    for (int i = 0; i < n; ++i) {
-        eigenvalues.push_back(solver.eigenvalues()[i].real());
-        eigenfunctions.push_back(Spinor(solver.eigenvectors().col(i)));
+    int count = 0;
+    for (int i = 0; i < solver.eigenvalues().size(); ++i) {
+        double val = solver.eigenvalues()[i];
+        if (val > 0) {
+            eigenvalues.push_back(val);
+            eigenfunctions.push_back(Spinor(solver.eigenvectors().col(i).head(4)));
+            count++;
+            if (count >= num_eigenvalues) break;
+        }
     }
     
     return {eigenvalues, eigenfunctions};
@@ -61,18 +82,28 @@ MatrixXcd DiracEquation::build_hamiltonian(
     
     MatrixXcd gamma0 = gamma_0();
     MatrixXcd gamma1 = gamma_i(1);
-    MatrixXcd kinetic = mass * gamma0;
+    MatrixXcd alpha1 = gamma0 * gamma1;
     
     for (int i = 0; i < grid_points_; ++i) {
         int start = i * 4;
+        VectorXd x_val(1);
+        x_val(0) = grid_[i];
         
-        H.block(start, start, 4, 4) += kinetic * (1.0 / (dx * dx));
+        double S = scalar_potential(x_val);
+        VectorXd A = potential(x_val);
+        
+        MatrixXcd diagonal_term = (mass + S) * gamma0;
+        if (A.size() >= 3) {
+            diagonal_term += A(0) * alpha1;
+        }
+        
+        H.block(start, start, 4, 4) += diagonal_term;
         
         if (i > 0) {
-            H.block(start, start - 4, 4, 4) -= gamma1 * (Complex(0, 1) / (2.0 * dx));
+            H.block(start, start - 4, 4, 4) += alpha1 * (Complex(0, 1) / (2.0 * dx));
         }
         if (i < grid_points_ - 1) {
-            H.block(start, start + 4, 4, 4) += gamma1 * (Complex(0, 1) / (2.0 * dx));
+            H.block(start, start + 4, 4, 4) -= alpha1 * (Complex(0, 1) / (2.0 * dx));
         }
     }
     
@@ -90,19 +121,33 @@ MatrixXcd DiracEquation::gamma_0() {
 
 MatrixXcd DiracEquation::gamma_i(int i) {
     MatrixXcd gi(4, 4);
-    gi << 0, 0, 0, 1,
-          0, 0, 1, 0,
-          0, -1, 0, 0,
-          -1, 0, 0, 0;
+    if (i == 1) {
+        gi << 0, 0, 0, 1,
+              0, 0, 1, 0,
+              0, -1, 0, 0,
+              -1, 0, 0, 0;
+    } else if (i == 2) {
+        gi << 0, 0, 0, Complex(0, -1),
+              0, 0, Complex(0, 1), 0,
+              0, Complex(0, 1), 0, 0,
+              Complex(0, -1), 0, 0, 0;
+    } else if (i == 3) {
+        gi << 0, 0, 1, 0,
+              0, 0, 0, -1,
+              -1, 0, 0, 0,
+              0, 1, 0, 0;
+    } else {
+        throw std::invalid_argument("Invalid gamma matrix index");
+    }
     return gi;
 }
 
 MatrixXcd DiracEquation::gamma_5() {
     MatrixXcd g5(4, 4);
-    g5 << 1, 0, 0, 0,
-          0, 1, 0, 0,
-          0, 0, -1, 0,
-          0, 0, 0, -1;
+    g5 << 0, 0, 1, 0,
+          0, 0, 0, 1,
+          1, 0, 0, 0,
+          0, 1, 0, 0;
     return g5;
 }
 

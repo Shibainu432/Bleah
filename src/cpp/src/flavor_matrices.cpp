@@ -143,16 +143,32 @@ double BoundState::compute_form_factor(const std::string& name, double momentum_
     return std::exp(-momentum_transfer_squared / (4.0 * params_.mu_R * params_.mu_R));
 }
 
+BoundState BoundState::proton() {
+    return BoundState(Parameters());
+}
+
 BoundState BoundState::proton(const Parameters& base_params) {
     return BoundState(base_params);
+}
+
+BoundState BoundState::neutron() {
+    return BoundState(Parameters());
 }
 
 BoundState BoundState::neutron(const Parameters& base_params) {
     return BoundState(base_params);
 }
 
+BoundState BoundState::pion() {
+    return BoundState(Parameters());
+}
+
 BoundState BoundState::pion(const Parameters& base_params) {
     return BoundState(base_params);
+}
+
+BoundState BoundState::kaon() {
+    return BoundState(Parameters());
 }
 
 BoundState BoundState::kaon(const Parameters& base_params) {

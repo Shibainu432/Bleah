@@ -23,17 +23,38 @@ class BleahApp {
             proton: {
                 'const-u-mass': 0.363,
                 'const-d-mass': 0.363,
-                'alpha-s': 0.118
+                'const-s-mass': 0.563,
+                'alpha-s': 0.118,
+                'mu-R': 2.0,
+                'ext-momentum': 0.0,
+                'wilson-disp': 0.0
             },
             neutron: {
                 'const-u-mass': 0.363,
                 'const-d-mass': 0.363,
-                'alpha-s': 0.118
+                'const-s-mass': 0.563,
+                'alpha-s': 0.118,
+                'mu-R': 2.0,
+                'ext-momentum': 0.0,
+                'wilson-disp': 0.0
             },
             pion: {
                 'const-u-mass': 0.220,
                 'const-d-mass': 0.220,
-                'alpha-s': 0.118
+                'const-s-mass': 0.563,
+                'alpha-s': 0.118,
+                'mu-R': 2.0,
+                'ext-momentum': 0.0,
+                'wilson-disp': 0.0
+            },
+            kaon: {
+                'const-u-mass': 0.363,
+                'const-d-mass': 0.363,
+                'const-s-mass': 0.563,
+                'alpha-s': 0.118,
+                'mu-R': 2.0,
+                'ext-momentum': 0.0,
+                'wilson-disp': 0.0
             }
         };
 

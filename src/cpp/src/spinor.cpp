@@ -57,17 +57,25 @@ Spinor Spinor::gamma_mult(int mu) const {
     MatrixXcd gamma(4, 4);
     
     if (mu == 0) {
+        gamma << 1, 0, 0, 0,
+                 0, 1, 0, 0,
+                 0, 0, -1, 0,
+                 0, 0, 0, -1;
+    } else if (mu == 1) {
+        gamma << 0, 0, 0, 1,
+                 0, 0, 1, 0,
+                 0, -1, 0, 0,
+                 -1, 0, 0, 0;
+    } else if (mu == 2) {
+        gamma << 0, 0, 0, Complex(0, -1),
+                 0, 0, Complex(0, 1), 0,
+                 0, Complex(0, 1), 0, 0,
+                 Complex(0, -1), 0, 0, 0;
+    } else if (mu == 3) {
         gamma << 0, 0, 1, 0,
-                 0, 0, 0, 1,
-                 1, 0, 0, 0,
+                 0, 0, 0, -1,
+                 -1, 0, 0, 0,
                  0, 1, 0, 0;
-    } else if (mu == 1 || mu == 2 || mu == 3) {
-        int i = mu - 1;
-        gamma = MatrixXcd::Zero(4, 4);
-        gamma.block(0, 2, 2, 2) = (i == 0) ? MatrixXcd({{0, 1}, {1, 0}}) :
-                                   (i == 1) ? MatrixXcd({{0, Complex(0, -1)}, {Complex(0, 1), 0}}) :
-                                   MatrixXcd({{1, 0}, {0, -1}});
-        gamma.block(2, 0, 2, 2) = -gamma.block(0, 2, 2, 2);
     } else {
         throw std::invalid_argument("Invalid gamma matrix index");
     }
@@ -77,10 +85,10 @@ Spinor Spinor::gamma_mult(int mu) const {
 
 Spinor Spinor::apply_chirality() const {
     MatrixXcd gamma5(4, 4);
-    gamma5 << 1, 0, 0, 0,
-              0, 1, 0, 0,
-              0, 0, -1, 0,
-              0, 0, 0, -1;
+    gamma5 << 0, 0, 1, 0,
+              0, 0, 0, 1,
+              1, 0, 0, 0,
+              0, 1, 0, 0;
     return Spinor(gamma5 * components_);
 }
 

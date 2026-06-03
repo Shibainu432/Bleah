@@ -27,7 +27,6 @@ endif()
 add_library(bleah_core SHARED
     src/cpp/src/lamet_solver.cpp
     src/cpp/src/dirac_equation.cpp
-    src/cpp/src/bound_state.cpp
     src/cpp/src/spinor.cpp
     src/cpp/src/flavor_matrices.cpp
     src/cpp/src/wavefunction.cpp

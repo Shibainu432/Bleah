@@ -110,10 +110,14 @@ public:
     );
 
     // Pre-configured hadrons
-    static BoundState proton(const Parameters& base_params = Parameters());
-    static BoundState neutron(const Parameters& base_params = Parameters());
-    static BoundState pion(const Parameters& base_params = Parameters());
-    static BoundState kaon(const Parameters& base_params = Parameters());
+    static BoundState proton();
+    static BoundState proton(const Parameters& base_params);
+    static BoundState neutron();
+    static BoundState neutron(const Parameters& base_params);
+    static BoundState pion();
+    static BoundState pion(const Parameters& base_params);
+    static BoundState kaon();
+    static BoundState kaon(const Parameters& base_params);
 
     // Getters
     inline const Parameters& params() const { return params_; }

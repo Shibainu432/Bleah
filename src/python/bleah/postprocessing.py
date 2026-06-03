@@ -33,6 +33,6 @@ class WavefunctionAnalyzer:
             "x": x.tolist(),
             "y": y.tolist(),
             "z": z.tolist(),
-            "psi": np.abs(psi[0])**2 * np.ones((nx, ny, nz)),
+            "psi": (np.abs(psi[0])**2 * np.ones((nx, ny, nz))).tolist(),
         }
         return data

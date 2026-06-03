@@ -40,3 +40,7 @@ node_modules/
 *.wasm
 *.wasm.js
 *.wasm.mem
+
+# Antigravity
+.antigravitycli/
+
